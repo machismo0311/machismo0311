@@ -16,6 +16,8 @@ Formerly a USMC aviator and EC-135/145 instructor pilot, where checklists, root-
 
 **[netframe-dashboard](https://github.com/machismo0311/netframe-dashboard)** is a real-time NOC wall display. A dependency-free Python proxy aggregates Prometheus, cluster health, RKE2, and network state into one always-on view.
 
+[![NetFRAME operations wall display](https://raw.githubusercontent.com/machismo0311/netframe-dashboard/master/docs/screenshot.png)](https://github.com/machismo0311/netframe-dashboard)
+
 **[netframe-monitor](https://github.com/machismo0311/netframe-monitor)** is a read-only, cluster-wide health monitor: it collects diagnostics over SSH, has a local LLM interpret them, and publishes a report on a systemd timer. Read-only by construction, so it can observe production without being able to change it.
 
 ### Assessment and operations practice
