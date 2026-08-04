@@ -2,7 +2,7 @@
 
 ### Infrastructure & Platform Engineer · Evidence-first operations tooling
 
-📍 Greater Cleveland, OH  ·  🎯 CCNA in progress  ·  🌐 [kylemason.org](https://kylemason.org)  ·  💼 [LinkedIn](https://www.linkedin.com/in/kyle-m-468592bb/)
+📍 Greater Cleveland, OH  ·  🌐 [kylemason.org](https://kylemason.org)  ·  💼 [LinkedIn](https://www.linkedin.com/in/kyle-m-468592bb/)
 
 ---
 
@@ -27,6 +27,14 @@ I treat my own estate as a system to be **assessed**, not just built. Redacted p
 - **[Reliability (SRE) assessment](https://github.com/machismo0311/netframe-reliability-assessment-public)** · availability from live telemetry, a 12-mode FMEA, MTTR/MTBF reasoning, 3-2-1 backup gap analysis, and an RTO/RPO recovery plan.
 - **[Security assessment](https://github.com/machismo0311/netframe-security-assessment-public)** · an authorized defensive assessment: rules of engagement, evidence-ranked findings, attack-chain analysis, and a prioritized remediation roadmap.
 - **[Operations documentation](https://github.com/machismo0311/netframe-ops-docs-public)** · a bare-metal build guide with phased validation gates, plus a disaster-recovery plan with RTO/RPO per service tier.
+
+## 🧭 Selected engineering decisions
+
+The problems worth reading about are the ones with a constraint attached.
+
+- **Sharing one GPU between production research and a classroom.** MIG is unavailable on Turing, so per-job NVIDIA MPS enforces a hard VRAM cap instead; every job runs network-less in a container; and the research partition preempts and requeues student work so a researcher can reclaim the card on demand. Research never waits, and no student job can starve another.
+- **Making documentation fail the build.** A topology diagram that drifts from reality is worse than none, because it is trusted. The diagram is generated from a source-of-truth inventory and CI fails when the two disagree, which turns documentation accuracy from a habit into a gate.
+- **Proving the network instead of describing it.** A containerlab topology running FRR and OSPF boots in CI and asserts genuine end-to-end reachability on every push, so a routing claim that no longer holds breaks the build.
 
 ## 🧭 How I engineer
 
