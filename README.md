@@ -1,32 +1,79 @@
 # Kyle Mason
 
-### Infrastructure & Platform Engineer · Evidence-first operations tooling
+### Infrastructure & Platform Engineer · Networking · SRE · Release Engineering
 
-📍 Greater Cleveland, OH  ·  🌐 [kylemason.org](https://kylemason.org)  ·  💼 [LinkedIn](https://www.linkedin.com/in/kyle-m-468592bb/)
+📍 Greater Cleveland, OH  ·  🎯 CCNA in progress  ·  🌐 [kylemason.org](https://kylemason.org)  ·  💼 [LinkedIn](https://www.linkedin.com/in/kyle-m-468592bb/)
 
 ---
 
-I design, build, and operate production-grade infrastructure, and I build the tooling that keeps it honest. My work centers on a principle borrowed from mission-critical aviation: **a system that reports "green" without evidence is more dangerous than one that reports a fault.** So the platforms I build are read-only by default, carry the provenance of every claim, and answer `UNKNOWN` rather than guessing.
+**A system that reports "green" without evidence is more dangerous than one that reports a fault.**
+That principle comes from mission-critical aviation, and it is the reason the platforms I build are
+read-only by default, carry the provenance of every claim, and answer `UNKNOWN` rather than guessing.
 
-Formerly a USMC aviator and EC-135/145 instructor pilot, where checklists, root-cause analysis, and zero-defect execution were the job.
+I design, build, and operate production infrastructure, and I build the tooling that keeps it honest.
+Formerly a USMC aviator and EC-135/145 instructor pilot, where checklists, root-cause analysis, and
+zero-defect execution were the job.
 
 ## 🔧 Featured Work
 
-**[NETFRAME](https://github.com/machismo0311/Home-Lab)** is a self-designed, self-operated **7-node Proxmox cluster** carrying three real production workloads: dedicated GPU compute for **DUNE neutrino-physics research**, a **multi-tenant AI/ML teaching cluster** used by university CS students, and a **self-hosted 72B-parameter LLM inference platform**. It is engineered as a platform rather than a lab: VLAN-segmented Juniper and OPNsense networking, RKE2 Kubernetes, Ansible IaC, full observability, tested backups, and a **self-testing virtual network** (containerlab + FRR/OSPF) that validates real reachability in CI. Every change carries a stated rollback, and every incident becomes a formal RCA.
+### [NETFRAME](https://github.com/machismo0311/Home-Lab) · the platform
 
-**[netframe-dashboard](https://github.com/machismo0311/netframe-dashboard)** is a real-time NOC wall display. A dependency-free Python proxy aggregates Prometheus, cluster health, RKE2, and network state into one always-on view.
+A 7-node Proxmox cluster carrying three production workloads with real users:
+
+- **GPU compute for DUNE neutrino-physics research**
+- **A multi-tenant AI/ML teaching cluster** used by university CS students
+- **A self-hosted 72B-parameter LLM inference platform**
+
+Engineered as a platform rather than a lab: VLAN-segmented Juniper and OPNsense networking, RKE2
+Kubernetes, Ansible IaC, full observability, and tested backups. A self-testing virtual network
+(containerlab + FRR/OSPF) asserts real reachability in CI, and the topology diagram is generated
+from a source-of-truth inventory, so the build fails when the picture drifts from reality.
+
+**The engineering record is public:**
+
+| | |
+|---|---|
+| [Architecture decision records](https://github.com/machismo0311/Home-Lab/tree/main/platform/docs/adr) | Six decisions with their rejected alternatives. [ADR-026](https://github.com/machismo0311/Home-Lab/blob/main/platform/docs/adr/ADR-026-kernel-owns-admission.md) derives a limit from measured cost against a stated budget instead of choosing a round number |
+| [Engineering stories](https://github.com/machismo0311/Home-Lab/blob/main/platform/docs/engineering-stories.md) | Six things that went wrong. Four are defects I found in my own work |
+| [Governance model](https://github.com/machismo0311/Home-Lab/blob/main/platform/docs/governance.md) | Rules are registered with the executable witness that enforces them. A rule with no witness fails the build |
+| [Release gate](https://github.com/machismo0311/Home-Lab/tree/main/release-gate) | See below |
+
+### [netframe-monitor](https://github.com/machismo0311/netframe-monitor) · guardrails on the AI
+
+A read-only health monitor for the cluster. The part worth reading is the trust model: a
+**deterministic policy engine** decides what is allowed, an **evidence engine** scores how
+well-supported a conclusion is, and the language model is confined to choosing the wording. It is
+never an evidentiary source and cannot authorize an action. Read-only by construction, so it
+observes production without being able to change it.
+
+### [netframe-dashboard](https://github.com/machismo0311/netframe-dashboard) · operations wall display
+
+A dependency-free Python proxy aggregates Prometheus, cluster health, Kubernetes and network state
+into one always-on view.
 
 [![NetFRAME operations wall display](https://raw.githubusercontent.com/machismo0311/netframe-dashboard/master/docs/screenshot.png)](https://github.com/machismo0311/netframe-dashboard)
 
-**[netframe-monitor](https://github.com/machismo0311/netframe-monitor)** is a read-only, cluster-wide health monitor: it collects diagnostics over SSH, has a local LLM interpret them, and publishes a report on a systemd timer. Read-only by construction, so it can observe production without being able to change it.
-
-### Assessment and operations practice
+### Assessment practice
 
 I treat my own estate as a system to be **assessed**, not just built. Redacted public editions:
 
-- **[Reliability (SRE) assessment](https://github.com/machismo0311/netframe-reliability-assessment-public)** · availability from live telemetry, a 12-mode FMEA, MTTR/MTBF reasoning, 3-2-1 backup gap analysis, and an RTO/RPO recovery plan.
-- **[Security assessment](https://github.com/machismo0311/netframe-security-assessment-public)** · an authorized defensive assessment: rules of engagement, evidence-ranked findings, attack-chain analysis, and a prioritized remediation roadmap.
-- **[Operations documentation](https://github.com/machismo0311/netframe-ops-docs-public)** · a bare-metal build guide with phased validation gates, plus a disaster-recovery plan with RTO/RPO per service tier.
+- **[Reliability (SRE) assessment](https://github.com/machismo0311/netframe-reliability-assessment-public)** · availability measured from live telemetry, a 12-mode FMEA, MTTR/MTBF reasoning, 3-2-1 backup gap analysis, and an RTO/RPO recovery plan.
+- **[Security assessment](https://github.com/machismo0311/netframe-security-assessment-public)** · an authorized defensive assessment: rules of engagement, findings rated by severity and carried to closure with explicit lifecycle status, attack-chain analysis, and a prioritized remediation roadmap.
+
+## 🚦 Publishing is gated, not reviewed
+
+Publishing from a private estate is a one-way door: an address or hostname that reaches a public
+repository cannot be recalled. So the publication itself is engineered.
+
+The [release gate](https://github.com/machismo0311/Home-Lab/tree/main/release-gate) is a fail-closed
+verifier: 24 checks over the candidate tree, plus a meta-check that fails the run if any registered
+check did not report. A check that cannot run **fails**; it does not skip. It is proven by a
+[36-mutation campaign](https://github.com/machismo0311/Home-Lab/blob/main/release-gate/scripts/publication_mutations.py)
+in which each seeded defect must be caught by its *expected* check, guarded by a control requiring
+the unmutated baseline to pass. The campaign runs in CI on every change.
+
+On its first production execution it refused my own publication, and the migration stopped before
+anything was committed.
 
 ## 🧭 Selected engineering decisions
 
@@ -36,18 +83,27 @@ The problems worth reading about are the ones with a constraint attached.
 - **Making documentation fail the build.** A topology diagram that drifts from reality is worse than none, because it is trusted. The diagram is generated from a source-of-truth inventory and CI fails when the two disagree, which turns documentation accuracy from a habit into a gate.
 - **Proving the network instead of describing it.** A containerlab topology running FRR and OSPF boots in CI and asserts genuine end-to-end reachability on every push, so a routing claim that no longer holds breaks the build.
 
-## 🧭 How I engineer
+## ⚖️ Engineering at the appropriate level of rigor
 
-- **Evidence before conclusions.** Design is not proof, and a runbook is not a drill. A status string is never evidence.
+Process is proportional to blast radius. A documentation change is a commit and a review. An
+infrastructure change goes through structured change control: prerequisites, blast radius, and a
+rollback prepared before the change. A production change adds evidence and verification, and is not
+closed until the success criteria are met and recorded.
+
+The gates above exist because publishing from a private estate is irreversible. I would not put that
+weight on a README edit.
+
+## 🧪 How I engineer
+
+- **Evidence before conclusions.** Design is not proof, and a runbook is not a drill. A status string is not evidence.
 - **`UNKNOWN` is a valid answer.** Tooling that fills a gap with something plausible is worse than tooling that reports the gap.
 - **Read-only by default.** Production changes are gated, evidenced, and reversible, with the rollback prepared and verified before the change.
-- **Every incident leaves an enforced invariant.** If nothing mechanically prevents a recurrence, the incident is not closed.
-- **Publishing discipline is a control.** Public editions are generated from private masters through a scripted sanitization pass; deciding what to withhold is part of the engineering.
+- **Incidents leave an enforced invariant.** Where nothing mechanically prevents a recurrence, the incident is not finished.
 
 ## 🛠️ Technologies
 
 - **Platform & compute:** Proxmox VE, RKE2 Kubernetes, ZFS, SLURM, Apptainer, Proxmox Backup Server
-- **Networking:** VLAN design & segmentation, L2/L3 routing & switching (Juniper EX), OPNsense, DNS/DHCP high availability, 10 GbE
+- **Networking:** VLAN design & segmentation, L2/L3 routing & switching (Juniper EX), OPNsense, DNS/DHCP high availability, 10 GbE, containerlab, FRR/OSPF
 - **Automation & IaC:** Ansible, Python, Bash, Git, GitHub Actions CI
 - **Observability & security:** Prometheus, Grafana, Loki, Wazuh SIEM, alerting, VLAN and firewall hardening
 
