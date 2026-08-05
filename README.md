@@ -11,7 +11,8 @@ That principle comes from mission-critical aviation, and it is the reason the pl
 read-only by default, carry the provenance of every claim, and answer `UNKNOWN` rather than guessing.
 
 I design, build, and operate production infrastructure, and I build the tooling that keeps it honest.
-Formerly a USMC aviator and EC-135/145 instructor pilot, where checklists, root-cause analysis, and
+A U.S. Marine Corps infantry veteran with two combat deployments to Iraq. Afterwards, an EMS
+helicopter instructor pilot and check airman, where checklists, root-cause analysis, and
 zero-defect execution were the job.
 
 ## 🔧 Featured Work
