@@ -10,16 +10,30 @@
 That principle comes from mission-critical aviation, and it is the reason the platforms I build are
 read-only by default, carry the provenance of every claim, and answer `UNKNOWN` rather than guessing.
 
-I design, build, and operate production infrastructure, and I build the tooling that keeps it honest.
+I design, build, and operate production-style infrastructure with real users, and I build the tooling that keeps it honest.
 A U.S. Marine Corps infantry veteran with two combat deployments to Iraq. Afterwards, an EMS
 helicopter instructor pilot and check airman, where checklists, root-cause analysis, and
 zero-defect execution were the job.
+
+## 🔀 Open Source Contributions
+
+### [Prometheus node_exporter](https://github.com/prometheus/node_exporter): [PR #3784](https://github.com/prometheus/node_exporter/pull/3784)
+
+**`collector/slabinfo: index duplicate slab entries`** (open, under review).
+`/proc/slabinfo` can repeat a slab name, for example one kernel cache per device
+instance, which made the collector emit duplicate label sets and fail the entire
+scrape. The fix adds an `index` label carrying each entry's position among
+same-named entries, matching the ordinal label convention used elsewhere in the
+exporter, assigned after the include/exclude filter so exclusions do not leave
+gaps. Verified with four regression tests (the collector's first dedicated test
+file) plus updated end-to-end fixtures, `golangci-lint`, and 386/arm64
+cross-builds.
 
 ## 🔧 Featured Work
 
 ### [NETFRAME](https://github.com/machismo0311/Home-Lab) · the platform
 
-A 7-node Proxmox cluster carrying three production workloads with real users:
+A 7-node Proxmox cluster: production-style infrastructure supporting real users across three workloads:
 
 - **GPU compute for DUNE neutrino-physics research**
 - **A multi-tenant AI/ML teaching cluster** used by university CS students
@@ -45,7 +59,7 @@ A read-only health monitor for the cluster. The part worth reading is the trust 
 **deterministic policy engine** decides what is allowed, an **evidence engine** scores how
 well-supported a conclusion is, and the language model is confined to choosing the wording. It is
 never an evidentiary source and cannot authorize an action. Read-only by construction, so it
-observes production without being able to change it.
+observes the estate without being able to change it.
 
 ### [netframe-dashboard](https://github.com/machismo0311/netframe-dashboard) · operations wall display
 
@@ -80,7 +94,7 @@ anything was committed.
 
 The problems worth reading about are the ones with a constraint attached.
 
-- **Sharing one GPU between production research and a classroom.** MIG is unavailable on Turing, so per-job NVIDIA MPS enforces a hard VRAM cap instead; every job runs network-less in a container; and the research partition preempts and requeues student work so a researcher can reclaim the card on demand. Research never waits, and no student job can starve another.
+- **Sharing one GPU between live research and a classroom.** MIG is unavailable on Turing, so per-job NVIDIA MPS enforces a hard VRAM cap instead; every job runs network-less in a container; and the research partition preempts and requeues student work so a researcher can reclaim the card on demand. Research never waits, and no student job can starve another.
 - **Making documentation fail the build.** A topology diagram that drifts from reality is worse than none, because it is trusted. The diagram is generated from a source-of-truth inventory and CI fails when the two disagree, which turns documentation accuracy from a habit into a gate.
 - **Proving the network instead of describing it.** A containerlab topology running FRR and OSPF boots in CI and asserts genuine end-to-end reachability on every push, so a routing claim that no longer holds breaks the build.
 
@@ -114,9 +128,13 @@ weight on a README edit.
 
 ## ✈️ From the flight deck to the platform
 
-- **FOQA flight-data analysis** → observability, anomaly detection, metrics-driven troubleshooting
-- **Instructor-pilot checklist discipline** → runbooks, change control, repeatable procedures
-- **Mission-critical systems thinking** → reliability, redundancy, tested backups, blast-radius analysis
+- **FOQA (Flight Operational Quality Assurance)**: fleet-scale flight-data telemetry, analyzed for
+  exceedances and anomalies to drive safety changes. The same discipline as observability:
+  instrument everything, detect deviations, find the root cause, fix the system rather than the person
+- **Blameless safety culture**: FOQA programs are non-punitive by design, and every finding feeds a
+  corrective action. That is a blameless postmortem with an enforced follow-up
+- **Instructor-pilot checklist discipline**: runbooks, change control, repeatable procedures
+- **Mission-critical systems thinking**: reliability, redundancy, tested backups, blast-radius analysis
 
 ## 📫 Contact
 
