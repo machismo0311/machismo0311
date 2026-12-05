@@ -40,7 +40,7 @@ A 7-node Proxmox cluster: production-style infrastructure supporting real users 
 - **A self-hosted 72B-parameter LLM inference platform**
 
 Engineered as a platform rather than a lab: VLAN-segmented Juniper and OPNsense networking, RKE2
-Kubernetes, Ansible IaC, full observability, and tested backups. A self-testing virtual network
+Kubernetes, Ansible IaC, full observability, and scheduled, freshness-verified backups (restore testing pending). A self-testing virtual network
 (containerlab + FRR/OSPF) asserts real reachability in CI, and the topology diagram is generated
 from a source-of-truth inventory, so the build fails when the picture drifts from reality.
 
@@ -134,7 +134,7 @@ weight on a README edit.
 - **Blameless safety culture**: FOQA programs are non-punitive by design, and every finding feeds a
   corrective action. That is a blameless postmortem with an enforced follow-up
 - **Instructor-pilot checklist discipline**: runbooks, change control, repeatable procedures
-- **Mission-critical systems thinking**: reliability, redundancy, tested backups, blast-radius analysis
+- **Mission-critical systems thinking**: reliability, redundancy, scheduled and freshness-verified backups (restore testing pending), blast-radius analysis
 
 ## 📫 Contact
 
