@@ -125,6 +125,9 @@ weight on a README edit.
 ## 🎓 Education & Certification
 
 - **CCNA** in progress · pursuing an **M.S. in Information Systems**
+- **Google IT Support Professional Certificate** · [verify on Credly](https://www.credly.com/badges/b702a19f-4375-4efd-9836-2fe2fa96caeb)
+
+<a href="https://www.credly.com/badges/b702a19f-4375-4efd-9836-2fe2fa96caeb"><img src="https://images.credly.com/images/f3f0fb7b-4d69-47b0-acd6-c9264725a518/linkedin_thumb_blob" alt="Google IT Support Professional Certificate badge" width="110"></a>
 
 ## ✈️ From the flight deck to the platform
 
